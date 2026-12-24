@@ -72,6 +72,8 @@ def check(item, work, timeout):
                             capture_output=True, text=True).stdout.strip()
     for cmd in item["run"]:
         cmd = [a.replace("{tmp}", work).replace("{here}", HERE) for a in cmd]
+        if cmd[0] == "python3":
+            cmd[0] = sys.executable
         try:
             p = subprocess.run(cmd, cwd=repo, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:

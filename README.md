@@ -36,10 +36,10 @@ python3 check.py pq-verify    # check one
 | NODALIS certified 35 of 36 unseen power-network cases within the 60-second limit; the best open baseline certified 33. | `nodalis` | **recompute.** The solver is built and solves two small networks, and the 35 of 36 verdict is computed again from the 144 published run records. |
 | Core 21 bit-unpacking met all 12 cells of its sealed comparison with four open implementations. | `core21` | **recompute.** Bit-unpacking round trips run at every bit width, and the published speed ratios are computed again from the published runs. |
 | Of 545 judged statements in AI-written oncology summaries, 492 were confirmed errors. | `iatheon` | **recompute.** Every row is counted again and matched between the two file formats, and 517 rows link straight to PubMed or ClinicalTrials.gov. The other 28 are commentaries without a direct link. The judgments themselves are not repeated. |
-| Core 24 QP v6.12 met all 30 cells of its sealed comparison with no false convergence. | `core24` | **partial.** The answer checker is compiled and rejects seven kinds of wrong answer, and the two graders' published scores are compared cell by cell. The raw solver logs are not public yet, so the 30 cells are not graded again. |
-| pqc-inventory reached F1 0.9319 on its sealed test; the best open tool reached 0.4917. | `pqc-inventory` | **partial.** The scanner's own tests run and it finds planted weak algorithms. The sealed test set is not public yet, so F1 is not computed again. |
+| Core 24 QP v6.12 met all 30 cells of its sealed comparison with no false convergence. | `core24` | **recompute.** Both published graders grade all 30 cells again from the 18 published solver logs and agree with each other. The solvers are not run again. |
+| pqc-inventory reached F1 0.9319 on its sealed test; the best open tool reached 0.4917. | `pqc-inventory` | **rerun.** The scanner runs on the published 262-file test set and scores 0.9319 again. The other tools are not run again. |
 
-**accepted**: an outside body's own public record says so. **rerun**: the work runs again from source against known answers. **recompute**: the published score is computed again from the published run logs. **partial**: part of the work runs again, and the score itself cannot be recomputed from public files yet. The full list is in [`results.json`](results.json).
+**accepted**: an outside body's own public record says so. **rerun**: the work runs again from source against known answers. **recompute**: the published score is computed again from the published run logs. The full list is in [`results.json`](results.json).
 
 ---
 

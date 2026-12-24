@@ -275,53 +275,42 @@
   },
   {
    "id": "core24",
-   "kind": "partial",
+   "kind": "recompute",
    "track": "WSTiger",
-   "repo": "parallax-verify",
-   "needs": [],
+   "repo": "wstiger-cpp-kernels-public",
+   "needs": [
+    "numpy"
+   ],
    "claim": "Core 24 QP v6.12 met all 30 cells of its sealed comparison with no false convergence.",
    "run": [
     [
      "python3",
-     "-IB",
-     "scripts/verify_pack.py",
-     "--asset",
-     "repo-cpp-kernels-core24-qp",
-     "--mode",
-     "quick",
-     "--out",
-     "{tmp}/core24.json"
+     "-B",
+     "{here}/checks/core24.py"
     ]
    ],
-   "pass_means": "The answer checker is compiled and rejects seven kinds of wrong answer, and the two graders' published scores are compared cell by cell. The raw solver logs are not public yet, so the 30 cells are not graded again."
+   "pass_means": "Both published graders grade all 30 cells again from the 18 published solver logs and agree with each other. The solvers are not run again."
   },
   {
    "id": "pqc-inventory",
-   "kind": "partial",
+   "kind": "rerun",
    "track": "Vericull",
-   "repo": "parallax-verify",
+   "repo": "pqc-inventory",
    "needs": [],
    "claim": "pqc-inventory reached F1 0.9319 on its sealed test; the best open tool reached 0.4917.",
    "run": [
     [
      "python3",
-     "-IB",
-     "scripts/verify_pack.py",
-     "--asset",
-     "pqc-inventory",
-     "--mode",
-     "quick",
-     "--out",
-     "{tmp}/pqc.json"
+     "-B",
+     "{here}/checks/pqc_inventory.py"
     ]
    ],
-   "pass_means": "The scanner's own tests run and it finds planted weak algorithms. The sealed test set is not public yet, so F1 is not computed again."
+   "pass_means": "The scanner runs on the published 262-file test set and scores 0.9319 again. The other tools are not run again."
   }
  ],
  "kinds": {
   "accepted": "An outside body's own public record says so.",
   "rerun": "The work itself runs again from source and is compared with known answers.",
-  "recompute": "The published score is computed again from the published run logs. The original timing race is not repeated.",
-  "partial": "Part of the work runs again. The published score itself cannot be recomputed from public files yet."
+  "recompute": "The published score is computed again from the published run logs. The original timing race is not repeated."
  }
 }

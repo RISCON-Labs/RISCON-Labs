@@ -38,7 +38,7 @@ jobs:
           - {id: galenos}
           - {id: iatheon}
           - {id: core21}
-          - {id: core24}
+          - {id: core24, apt: python3-numpy}
           - {id: pqc-inventory}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
