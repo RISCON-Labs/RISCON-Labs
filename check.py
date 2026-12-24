@@ -71,7 +71,7 @@ def check(item, work, timeout):
     commit = subprocess.run(["git", "-C", repo, "rev-parse", "HEAD"],
                             capture_output=True, text=True).stdout.strip()
     for cmd in item["run"]:
-        cmd = [a.replace("{tmp}", work) for a in cmd]
+        cmd = [a.replace("{tmp}", work).replace("{here}", HERE) for a in cmd]
         try:
             p = subprocess.run(cmd, cwd=repo, capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:

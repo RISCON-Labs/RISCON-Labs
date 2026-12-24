@@ -33,6 +33,10 @@ jobs:
           - {id: simul-eval}
           - {id: testied, apt: python3-cryptography python3-asn1crypto}
           - {id: nodalis, apt: libeigen3-dev python3-numpy}
+          - {id: vericull}
+          - {id: core22}
+          - {id: galenos}
+          - {id: iatheon}
           - {id: core21}
           - {id: core24}
           - {id: pqc-inventory}

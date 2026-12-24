@@ -52,6 +52,25 @@
    "pass_means": "The C11 engine is built from source and gives the expected answer on every one of the 2,103 NIST vectors."
   },
   {
+   "id": "vericull",
+   "kind": "rerun",
+   "track": "Vericull",
+   "repo": "vericull",
+   "needs": [],
+   "claim": "Published Vericull evidence bundles carry a valid publisher signature.",
+   "run": [
+    [
+     "python3",
+     "-B",
+     "-m",
+     "vericull",
+     "verify",
+     "public/data/forensic-dossiers.json"
+    ]
+   ],
+   "pass_means": "The signature and hashes of one published evidence bundle are verified offline."
+  },
+  {
    "id": "corvel-checker",
    "kind": "rerun",
    "track": "Corvel",
@@ -87,6 +106,67 @@
     ]
    ],
    "pass_means": "Three independent implementations run on the same inputs and every output bit is compared."
+  },
+  {
+   "id": "core22",
+   "kind": "rerun",
+   "track": "WSTiger",
+   "repo": "wstiger-cpp-kernels-public",
+   "needs": [
+    "c++",
+    "cmake"
+   ],
+   "claim": "Core 22 computes derivatives by adjoint differentiation that agree with exact formulas.",
+   "run": [
+    [
+     "cmake",
+     "-S",
+     ".",
+     "-B",
+     "build",
+     "-DCMAKE_BUILD_TYPE=Release"
+    ],
+    [
+     "cmake",
+     "--build",
+     "build",
+     "--parallel",
+     "4",
+     "--target",
+     "test_aad"
+    ],
+    [
+     "ctest",
+     "--test-dir",
+     "build",
+     "-R",
+     "^aad$",
+     "--no-tests=error",
+     "--output-on-failure"
+    ]
+   ],
+   "pass_means": "The library is built and its derivatives are compared with closed-form answers and with finite differences. The speed comparison is not repeated."
+  },
+  {
+   "id": "galenos",
+   "kind": "rerun",
+   "track": "GALENOS",
+   "repo": "galenos-public",
+   "needs": [],
+   "claim": "The clinical audit gates block unsafe results and let clean ones through.",
+   "run": [
+    [
+     "python3",
+     "-B",
+     "scripts/audit_gates_v2.py",
+     "--self-test"
+    ],
+    [
+     "bash",
+     "kits/b03-ecg-utility-audit/partner_offline_kit/run_offline_smoke.sh"
+    ]
+   ],
+   "pass_means": "Eleven prepared cases, nine unsafe and two clean, each get the expected verdict, and 12 synthetic ECG records pass the hospital kit. No patient data is involved."
   },
   {
    "id": "simul-eval",
@@ -176,6 +256,22 @@
     ]
    ],
    "pass_means": "Bit-unpacking round trips run at every bit width, and the published speed ratios are computed again from the published runs."
+  },
+  {
+   "id": "iatheon",
+   "kind": "recompute",
+   "track": "IATHEON",
+   "repo": "iatheon-verified-errors",
+   "needs": [],
+   "claim": "Of 545 judged statements in AI-written oncology summaries, 492 were confirmed errors.",
+   "run": [
+    [
+     "python3",
+     "-I",
+     "{here}/checks/iatheon.py"
+    ]
+   ],
+   "pass_means": "Every row is counted again and matched between the two file formats, and 517 rows link straight to PubMed or ClinicalTrials.gov. The other 28 are commentaries without a direct link. The judgments themselves are not repeated."
   },
   {
    "id": "core24",
