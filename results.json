@@ -213,6 +213,26 @@
    "pass_means": "One synthetic sample bundle is verified with its signature and hash tree, without network access."
   },
   {
+   "id": "testied-batch",
+   "kind": "rerun",
+   "track": "Testied",
+   "repo": "testied",
+   "needs": [
+    "cryptography",
+    "go",
+    "cc"
+   ],
+   "claim": "Testied verifies batches of Ed25519 signatures faster than ed25519consensus, Go and OpenSSL.",
+   "run": [
+    [
+     "python3",
+     "-B",
+     "{here}/checks/testied_batch.py"
+    ]
+   ],
+   "pass_means": "All four verifiers run on 7,409 new records and 17 kinds of altered records. The check fails if Testied accepts an altered record, disagrees with a verdict or is not the fastest on every block. The records are new, not those of the sealed test."
+  },
+  {
    "id": "nodalis",
    "kind": "recompute",
    "track": "Aeolipile",
@@ -236,6 +256,30 @@
     ]
    ],
    "pass_means": "The solver is built and solves two small networks, and the 35 of 36 verdict is computed again from the 144 published run records."
+  },
+  {
+   "id": "sillok",
+   "kind": "rerun",
+   "track": "Sillok",
+   "repo": "parallax-verify",
+   "needs": [
+    "openssl"
+   ],
+   "claim": "Entries in the audit ledger carry time stamps from two outside authorities, DigiCert and Certum.",
+   "run": [
+    [
+     "python3",
+     "-IB",
+     "scripts/verify_pack.py",
+     "--asset",
+     "sillok",
+     "--mode",
+     "quick",
+     "--out",
+     "{tmp}/sillok.json"
+    ]
+   ],
+   "pass_means": "OpenSSL verifies the time stamps of the published ledger entries, and six altered copies are rejected. The text of the entries stays private."
   },
   {
    "id": "core21",

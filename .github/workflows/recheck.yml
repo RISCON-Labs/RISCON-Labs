@@ -32,11 +32,13 @@ jobs:
           - {id: cv-gemv, apt: python3-numpy}
           - {id: simul-eval}
           - {id: testied, apt: python3-cryptography python3-asn1crypto}
+          - {id: testied-batch, apt: python3-cryptography libssl-dev}
           - {id: nodalis, apt: libeigen3-dev python3-numpy}
           - {id: vericull}
           - {id: core22}
           - {id: galenos}
           - {id: iatheon}
+          - {id: sillok}
           - {id: core21}
           - {id: core24, apt: python3-numpy}
           - {id: pqc-inventory}
