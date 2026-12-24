@@ -225,6 +225,8 @@
    "claim": "NODALIS certified 35 of 36 unseen power-network cases within the 60-second limit; the best open baseline certified 33.",
    "run": [
     [
+     "env",
+     "CXX=g++",
      "bash",
      "build_v3.sh"
     ],
