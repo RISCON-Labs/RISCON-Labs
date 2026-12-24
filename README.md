@@ -9,11 +9,42 @@ Independent multi-domain AI audit, vulnerability research, and software verifica
 
 ---
 
-## Public Vulnerability Disclosure
+## Check the results yourself
 
-| Identifier | Target | Severity | Attribution | Fix | Primary Record |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **CVE-2026-151186** | `doobidoo/mcp-memory-service` (store confinement bypass) | CVSS 3.1 / 4.0 **7.1 High** | Finder: `RISCON Labs (RISCON-Labs)` · CNA: VulnCheck | `v12.11.0` | [GHSA-989p-hfjf-q97q](https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q) |
+[![recheck every result](https://github.com/RISCON-Labs/RISCON-Labs/actions/workflows/recheck.yml/badge.svg)](https://github.com/RISCON-Labs/RISCON-Labs/actions/workflows/recheck.yml)
+
+```bash
+git clone https://github.com/RISCON-Labs/RISCON-Labs && cd RISCON-Labs
+python3 check.py              # list the results
+python3 check.py pq-verify    # check one
+```
+
+`check.py` needs only Python 3 and git, and tells you if a result needs a compiler or another tool. It clones the public repository, runs the listed command and compares the outcome. GitHub's own machines run every check each week, and the badge shows the latest run.
+
+| Result | Name | What a pass proves |
+| :--- | :--- | :--- |
+| RISCON Labs is credited as finder of CVE-2026-151186 (CVSS 7.1). | `cve` | **accepted.** The CVE record names RISCON Labs as finder and gives a base score of 7.1. |
+| A fix for a reset defect in the ML-DSA signing hardware of KU Leuven COSIC was merged upstream. | `ml-dsa-osh` | **accepted.** GitHub's record of pull request 9 in the KU Leuven COSIC repository says it was merged. |
+| The C11 verifier agrees with all 2,103 NIST ACVP vectors for ML-KEM, ML-DSA and SLH-DSA. | `pq-verify` | **rerun.** The C11 engine is built from source and gives the expected answer on every one of the 2,103 NIST vectors. |
+| The integer KKT checker hardware matches its reference on all 319 regression vectors. | `corvel-checker` | **rerun.** The hardware description is simulated on all 319 vectors and each output is compared with the reference. |
+| The C11, Node.js and Python reference models of the matrix-vector unit agree bit for bit. | `cv-gemv` | **rerun.** Three independent implementations run on the same inputs and every output bit is compared. |
+| The stage-1 decision-benchmark pack passes its own integrity and leak checks. | `simul-eval` | **rerun.** The pack's checksums, counts and leak screens are run again, with its unit tests. |
+| A sample evidence bundle verifies offline, with no call to a RISCON server. | `testied` | **rerun.** One synthetic sample bundle is verified with its signature and hash tree, without network access. |
+| NODALIS certified 35 of 36 unseen power-network cases within the 60-second limit; the best open baseline certified 33. | `nodalis` | **recompute.** The solver is built and solves two small networks, and the 35 of 36 verdict is computed again from the 144 published run records. |
+| Core 21 bit-unpacking met all 12 cells of its sealed comparison with four open implementations. | `core21` | **recompute.** Bit-unpacking round trips run at every bit width, and the published speed ratios are computed again from the published runs. |
+| Core 24 QP v6.12 met all 30 cells of its sealed comparison with no false convergence. | `core24` | **partial.** The answer checker is compiled and rejects seven kinds of wrong answer, and the two graders' published scores are compared cell by cell. The raw solver logs are not public yet, so the 30 cells are not graded again. |
+| pqc-inventory reached F1 0.9319 on its sealed test; the best open tool reached 0.4917. | `pqc-inventory` | **partial.** The scanner's own tests run and it finds planted weak algorithms. The sealed test set is not public yet, so F1 is not computed again. |
+
+**accepted**: an outside body's own public record says so. **rerun**: the work runs again from source against known answers. **recompute**: the published score is computed again from the published run logs. **partial**: part of the work runs again, and the score itself cannot be recomputed from public files yet. The full list is in [`results.json`](results.json).
+
+---
+
+## Accepted by others
+
+| Record | What was accepted | Date |
+| :--- | :--- | :--- |
+| [CVE-2026-151186](https://www.cve.org/CVERecord?id=CVE-2026-151186) ([advisory](https://github.com/doobidoo/mcp-memory-service/security/advisories/GHSA-989p-hfjf-q97q)) | RISCON Labs is credited as finder of a store confinement bypass in `doobidoo/mcp-memory-service`. CVSS 7.1, assigned by VulnCheck, fixed in `v12.11.0`. | 2026-12-14 |
+| [KULeuven-COSIC/ML-DSA-OSH #9](https://github.com/KULeuven-COSIC/ML-DSA-OSH/pull/9) | A fix for a reset defect in the lab's open-source ML-DSA signing hardware was merged. | 2026-12-21 |
 
 ---
 
@@ -34,6 +65,10 @@ Every repository listed below is public, inspectable, and carries explicit scope
 
 - **[`nodalis-public`](https://github.com/RISCON-Labs/nodalis-public)** (`Aeolipile`): Clean-room C++17 AC-OPF solver (`nodalis_v3`), independent KKT verifier, and PGLib-OPF v23.07 unseen 36-case holdout reproduction pack (`35/36` certified at `<= 1e-8`, `0` false convergence vs `Ipopt` `33/36` DC-warm / `32/36` flat; `MIT OR Apache-2.0`). *Limitation: single-period local KKT AC-OPF, open-source baselines only.*
 - **[`cv-gemv-public`](https://github.com/RISCON-Labs/cv-gemv-public)** (`Corvel`): Clean-room SystemVerilog RTL (`core_r18`, `core_r18_g32sh`, `nvfp4`/`mxfp4`/`int4` baselines), C11/Node.js/Python bit-exact reference models, Verilator lint, and CBMC harness (`MIT OR Apache-2.0`). *Limitation: SOTA status is `not_met` (pre-lock); research PDKs (`ASAP7`/`Nangate45`) and compute-core energy only.*
+- **[`corvel-checker`](https://github.com/RISCON-Labs/corvel-checker)** (`Corvel`): Integer KKT checker hardware with a 319-vector regression and Z3 invariants.
+- **[`testied`](https://github.com/RISCON-Labs/testied)** (`Testied`): Evidence bundles that verify offline, with long-term timestamp renewal (`Apache-2.0`).
+- **[`galenos-public`](https://github.com/RISCON-Labs/galenos-public)** (`GALENOS`): Clinical-utility audit harness that ships no patient data (`MIT`).
+- **[`parallax-verify`](https://github.com/RISCON-Labs/parallax-verify)**: Replay kits for six sealed results, runnable from a fork on GitHub Actions.
 - **[`simul-eval`](https://github.com/RISCON-Labs/simul-eval)** (`SIMUL`): Stage-1 verification pack and lexical leak screener for synthetic organizational decision benchmarks (schema, 100-card sample, 15-person roster). *Limitation: published stage-1 cards require leak scrubbing before blind judged runs; no model leaderboard scores are published here.*
 
 ---

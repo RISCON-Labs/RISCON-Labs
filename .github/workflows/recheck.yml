@@ -1,0 +1,50 @@
+name: recheck every result
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 21 * * 0"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+  result:
+    needs: checker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: cve}
+          - {id: ml-dsa-osh}
+          - {id: pq-verify}
+          - {id: corvel-checker, apt: verilator}
+          - {id: cv-gemv, apt: python3-numpy}
+          - {id: simul-eval}
+          - {id: testied, apt: python3-cryptography python3-asn1crypto}
+          - {id: nodalis, apt: libeigen3-dev python3-numpy}
+          - {id: core21}
+          - {id: core24}
+          - {id: pqc-inventory}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install what this check needs
+        if: ${{ matrix.apt }}
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ${{ matrix.apt }}
+      - name: Check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 check.py ${{ matrix.id }} | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

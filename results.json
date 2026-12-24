@@ -1,0 +1,231 @@
+{
+ "schema": 1,
+ "note": "Every entry can be checked by anyone with check.py. 'kind' says how much a pass proves, and 'pass_means' says exactly what.",
+ "results": [
+  {
+   "id": "cve",
+   "kind": "accepted",
+   "track": "Vericull",
+   "claim": "RISCON Labs is credited as finder of CVE-2026-151186 (CVSS 7.1).",
+   "record": "https://cveawg.mitre.org/api/cve/CVE-2026-151186",
+   "expect_text": [
+    "RISCON Labs",
+    "\"baseScore\":7.1"
+   ],
+   "pass_means": "The CVE record names RISCON Labs as finder and gives a base score of 7.1."
+  },
+  {
+   "id": "ml-dsa-osh",
+   "kind": "accepted",
+   "track": "Corvel",
+   "claim": "A fix for a reset defect in the ML-DSA signing hardware of KU Leuven COSIC was merged upstream.",
+   "record": "https://api.github.com/repos/KULeuven-COSIC/ML-DSA-OSH/pulls/9",
+   "expect_text": [
+    "\"merged\":true"
+   ],
+   "pass_means": "GitHub's record of pull request 9 in the KU Leuven COSIC repository says it was merged."
+  },
+  {
+   "id": "pq-verify",
+   "kind": "rerun",
+   "track": "Vericull",
+   "repo": "pq-verify",
+   "needs": [
+    "cc",
+    "make"
+   ],
+   "claim": "The C11 verifier agrees with all 2,103 NIST ACVP vectors for ML-KEM, ML-DSA and SLH-DSA.",
+   "run": [
+    [
+     "make",
+     "-C",
+     "c11"
+    ],
+    [
+     "python3",
+     "-I",
+     "harness/acvp_runner.py",
+     "c11/build/pq_verify_c11",
+     "vectors"
+    ]
+   ],
+   "pass_means": "The C11 engine is built from source and gives the expected answer on every one of the 2,103 NIST vectors."
+  },
+  {
+   "id": "corvel-checker",
+   "kind": "rerun",
+   "track": "Corvel",
+   "repo": "corvel-checker",
+   "needs": [
+    "verilator",
+    "c++"
+   ],
+   "claim": "The integer KKT checker hardware matches its reference on all 319 regression vectors.",
+   "run": [
+    [
+     "python3",
+     "tb/run_rtl_stress319.py"
+    ]
+   ],
+   "pass_means": "The hardware description is simulated on all 319 vectors and each output is compared with the reference."
+  },
+  {
+   "id": "cv-gemv",
+   "kind": "rerun",
+   "track": "Corvel",
+   "repo": "cv-gemv-public",
+   "needs": [
+    "cc",
+    "node",
+    "numpy"
+   ],
+   "claim": "The C11, Node.js and Python reference models of the matrix-vector unit agree bit for bit.",
+   "run": [
+    [
+     "python3",
+     "tests/smoke_parity.py"
+    ]
+   ],
+   "pass_means": "Three independent implementations run on the same inputs and every output bit is compared."
+  },
+  {
+   "id": "simul-eval",
+   "kind": "rerun",
+   "track": "SIMUL",
+   "repo": "simul-eval",
+   "needs": [],
+   "claim": "The stage-1 decision-benchmark pack passes its own integrity and leak checks.",
+   "run": [
+    [
+     "python3",
+     "-B",
+     "-I",
+     "scripts/verify_simul_pack.py"
+    ],
+    [
+     "python3",
+     "-B",
+     "-m",
+     "unittest"
+    ]
+   ],
+   "pass_means": "The pack's checksums, counts and leak screens are run again, with its unit tests."
+  },
+  {
+   "id": "testied",
+   "kind": "rerun",
+   "track": "Testied",
+   "repo": "testied",
+   "needs": [
+    "cryptography",
+    "asn1crypto"
+   ],
+   "claim": "A sample evidence bundle verifies offline, with no call to a RISCON server.",
+   "run": [
+    [
+     "python3",
+     "public/verify/testied_verify.py",
+     "public/data/clinical-sandbox-checkpoint.json",
+     "--key",
+     "083334f0e21005d84f8eaa7bd2fc5c474698ba24d880a2061502f4d419fd72cf"
+    ]
+   ],
+   "pass_means": "One synthetic sample bundle is verified with its signature and hash tree, without network access."
+  },
+  {
+   "id": "nodalis",
+   "kind": "recompute",
+   "track": "Aeolipile",
+   "repo": "nodalis-public",
+   "needs": [
+    "c++",
+    "eigen",
+    "numpy"
+   ],
+   "claim": "NODALIS certified 35 of 36 unseen power-network cases within the 60-second limit; the best open baseline certified 33.",
+   "run": [
+    [
+     "bash",
+     "build_v3.sh"
+    ],
+    [
+     "python3",
+     "tests/smoke_nodalis.py"
+    ]
+   ],
+   "pass_means": "The solver is built and solves two small networks, and the 35 of 36 verdict is computed again from the 144 published run records."
+  },
+  {
+   "id": "core21",
+   "kind": "recompute",
+   "track": "WSTiger",
+   "repo": "parallax-verify",
+   "needs": [],
+   "claim": "Core 21 bit-unpacking met all 12 cells of its sealed comparison with four open implementations.",
+   "run": [
+    [
+     "python3",
+     "-IB",
+     "scripts/verify_pack.py",
+     "--asset",
+     "repo-cpp-kernels-core21-bitpack-rev3",
+     "--mode",
+     "quick",
+     "--out",
+     "{tmp}/core21.json"
+    ]
+   ],
+   "pass_means": "Bit-unpacking round trips run at every bit width, and the published speed ratios are computed again from the published runs."
+  },
+  {
+   "id": "core24",
+   "kind": "partial",
+   "track": "WSTiger",
+   "repo": "parallax-verify",
+   "needs": [],
+   "claim": "Core 24 QP v6.12 met all 30 cells of its sealed comparison with no false convergence.",
+   "run": [
+    [
+     "python3",
+     "-IB",
+     "scripts/verify_pack.py",
+     "--asset",
+     "repo-cpp-kernels-core24-qp",
+     "--mode",
+     "quick",
+     "--out",
+     "{tmp}/core24.json"
+    ]
+   ],
+   "pass_means": "The answer checker is compiled and rejects seven kinds of wrong answer, and the two graders' published scores are compared cell by cell. The raw solver logs are not public yet, so the 30 cells are not graded again."
+  },
+  {
+   "id": "pqc-inventory",
+   "kind": "partial",
+   "track": "Vericull",
+   "repo": "parallax-verify",
+   "needs": [],
+   "claim": "pqc-inventory reached F1 0.9319 on its sealed test; the best open tool reached 0.4917.",
+   "run": [
+    [
+     "python3",
+     "-IB",
+     "scripts/verify_pack.py",
+     "--asset",
+     "pqc-inventory",
+     "--mode",
+     "quick",
+     "--out",
+     "{tmp}/pqc.json"
+    ]
+   ],
+   "pass_means": "The scanner's own tests run and it finds planted weak algorithms. The sealed test set is not public yet, so F1 is not computed again."
+  }
+ ],
+ "kinds": {
+  "accepted": "An outside body's own public record says so.",
+  "rerun": "The work itself runs again from source and is compared with known answers.",
+  "recompute": "The published score is computed again from the published run logs. The original timing race is not repeated.",
+  "partial": "Part of the work runs again. The published score itself cannot be recomputed from public files yet."
+ }
+}
