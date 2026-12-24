@@ -317,7 +317,7 @@
      "{here}/checks/iatheon.py"
     ]
    ],
-   "pass_means": "Every row is counted again and matched between the two file formats, and 517 rows link straight to PubMed or ClinicalTrials.gov. The other 28 are commentaries without a direct link. The judgments themselves are not repeated."
+   "pass_means": "Every row is counted again and matched between the two file formats, and all 545 rows link to PubMed or ClinicalTrials.gov. The judgments themselves are not repeated."
   },
   {
    "id": "core24",

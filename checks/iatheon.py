@@ -21,14 +21,12 @@ def links(source):
 
 
 linked = [r for r in rows if any(official.match(url) for url in links(r["source"] or {}))]
-other = {r["record_type"] for r in rows if r not in linked}
 
 assert len({r["id"] for r in rows}) == len(rows), "duplicate ids"
 assert [r["id"] for r in rows] == [r["id"] for r in table], "JSONL and CSV disagree"
 assert "**%d judged statements**" % len(rows) in readme, "statement count differs from the README"
 assert "The %d confirmed errors" % len(confirmed) in readme, "confirmed count differs from the README"
 assert line in readme, "severity counts differ from the README: " + line
-assert len(linked) >= 517, "rows with a direct source link: %d" % len(linked)
-assert other <= {"judgment_commentary"}, "rows of these types have no direct source link: %s" % other
+assert len(linked) == len(rows), "rows without a source link: %d" % (len(rows) - len(linked))
 print("%d statements, %d confirmed: %s; %d link to PubMed or ClinicalTrials.gov" % (
     len(rows), len(confirmed), line, len(linked)))
