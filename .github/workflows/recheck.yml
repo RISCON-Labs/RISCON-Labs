@@ -41,7 +41,9 @@ jobs:
           - {id: sillok}
           - {id: core21}
           - {id: core24, apt: python3-numpy}
+          - {id: core24-mm138, pip: numpy==2.5.5 scipy==1.18.1 qpsolvers==4.14.0}
           - {id: pqc-inventory}
+          - {id: pqc-groundtruth}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,6 +51,9 @@ jobs:
       - name: Install what this check needs
         if: ${{ matrix.apt }}
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ${{ matrix.apt }}
+      - name: Install Python packages
+        if: ${{ matrix.pip }}
+        run: /usr/bin/python3 -m pip install -q --user --break-system-packages --only-binary :all: ${{ matrix.pip }}
       - name: Check
         env:
           GITHUB_TOKEN: ${{ github.token }}

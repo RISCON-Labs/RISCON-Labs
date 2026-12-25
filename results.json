@@ -338,6 +338,44 @@
    "pass_means": "Both published graders grade all 30 cells again from the 18 published solver logs and agree with each other. The solvers are not run again."
   },
   {
+   "id": "core24-mm138",
+   "kind": "rerun",
+   "track": "WSTiger",
+   "repo": "wstiger-cpp-kernels-public",
+   "needs": [
+    "c++",
+    "cmake",
+    "numpy",
+    "scipy",
+    "qpsolvers"
+   ],
+   "claim": "Core 24 QP v6.15 solves 122 of the 138 Maros-Meszaros problems to an absolute 1e-9, with no wrong claim.",
+   "run": [
+    [
+     "cmake",
+     "-S",
+     "core24_qp",
+     "-B",
+     "build-qp"
+    ],
+    [
+     "cmake",
+     "--build",
+     "build-qp",
+     "--parallel",
+     "4",
+     "--target",
+     "core24_qp"
+    ],
+    [
+     "python3",
+     "-B",
+     "{here}/checks/core24_mm138.py"
+    ]
+   ],
+   "pass_means": "All 138 public problems are solved again at four tolerances, and a checker that shares no code with the solver judges each answer in exact arithmetic. The problems were also used in development, so this is not an unseen test. PIQP is not run again."
+  },
+  {
    "id": "pqc-inventory",
    "kind": "rerun",
    "track": "Vericull",
@@ -352,6 +390,22 @@
     ]
    ],
    "pass_means": "The scanner runs on the published 262-file test set and scores 0.9319 again. The other tools are not run again."
+  },
+  {
+   "id": "pqc-groundtruth",
+   "kind": "rerun",
+   "track": "Vericull",
+   "repo": "pqc-inventory",
+   "needs": [],
+   "claim": "On groundtruth-pqc, a benchmark written outside RISCON Labs, pqc-inventory has the highest F1 in all four languages.",
+   "run": [
+    [
+     "python3",
+     "-B",
+     "{here}/checks/pqc_groundtruth.py"
+    ]
+   ],
+   "pass_means": "The scanner runs on the benchmark's 318 programs and the benchmark's own code scores it: 0.8667 in Python, 0.7519 in Java, 0.8099 in Go and 0.7598 in C. The file, line and algorithm family it reports are first moved to the fields that code reads. The other tools are scored from their stored findings, not run again. The Java lead is within the statistical margin."
   }
  ],
  "kinds": {

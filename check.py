@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ORG = "https://github.com/RISCON-Labs/"
-MODULES = {"numpy", "cryptography", "asn1crypto"}
+MODULES = {"numpy", "scipy", "qpsolvers", "cryptography", "asn1crypto"}
 EIGEN = ("/usr/include/eigen3", "/usr/local/include/eigen3", "/opt/homebrew/include/eigen3")
 
 
