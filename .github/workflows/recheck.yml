@@ -53,7 +53,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ${{ matrix.apt }}
       - name: Install Python packages
         if: ${{ matrix.pip }}
-        run: /usr/bin/python3 -m pip install -q --user --break-system-packages --only-binary :all: ${{ matrix.pip }}
+        run: /usr/bin/python3 -m pip install -q --user --break-system-packages --only-binary=:all: ${{ matrix.pip }}
       - name: Check
         env:
           GITHUB_TOKEN: ${{ github.token }}
